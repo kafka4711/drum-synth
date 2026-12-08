@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drum Synth</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Normale Skripte statt ES-Module, damit die Seite auch per Doppelklick (file://) läuft.
+         Die Reihenfolge ist wichtig: main.js nutzt die Definitionen der anderen Dateien. -->
+    <script defer src="js/voices.js"></script>
+    <script defer src="js/engine.js"></script>
+    <script defer src="js/sequencer.js"></script>
+    <script defer src="js/presets.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Drum Synth</h1>
+      <div class="transport">
+        <button id="play" class="primary" aria-pressed="false">▶ Play</button>
+
+        <div class="control">
+          <label for="bpm">Tempo</label>
+          <div class="inline">
+            <input id="bpm-range" type="range" min="40" max="240" step="1" aria-label="Tempo-Regler" />
+            <input id="bpm" type="number" min="40" max="240" step="1" />
+            <span class="unit">BPM</span>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="swing">Swing</label>
+          <div class="inline">
+            <input id="swing" type="range" min="0" max="0.5" step="0.01" />
+            <output id="swing-value" for="swing"></output>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="volume">Volume</label>
+          <input id="volume" type="range" min="0" max="1" step="0.01" />
+        </div>
+
+        <div class="control">
+          <label for="preset">Pattern</label>
+          <div class="inline">
+            <select id="preset">
+              <option value="">Preset laden …</option>
+            </select>
+            <button id="clear">Leeren</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="grid" class="grid" aria-label="Step-Sequencer"></section>
+      <section id="params" class="params" aria-label="Klangparameter"></section>
+    </main>
+
+    <footer>
+      <kbd>Leertaste</kbd> Play/Stop ·
+      <kbd>A</kbd>–<kbd>H</kbd> Sounds anspielen ·
+      Klicken und ziehen, um mehrere Steps zu setzen
+    </footer>
+  </body>
+</html>

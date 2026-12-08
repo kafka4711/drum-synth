@@ -1,0 +1,272 @@
+:root {
+  --bg: #15161a;
+  --panel: #1f2127;
+  --panel-2: #272a32;
+  --step: #30333c;
+  --step-alt: #3a3e49;
+  --text: #e8e9ed;
+  --muted: #8b8f9c;
+  --accent: #ff7a3d;
+  --accent-dim: #8a4526;
+  --current: #f4f5f8;
+  --radius: 6px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+button,
+select,
+input[type='number'] {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid #3b3f4a;
+  border-radius: var(--radius);
+  padding: 0.4rem 0.75rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--muted);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a0d05;
+  font-weight: 600;
+  min-width: 6.5rem;
+}
+
+button.small {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85em;
+}
+
+input[type='number'] {
+  width: 4.5rem;
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+kbd {
+  font: 0.8em ui-monospace, monospace;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background: var(--panel-2);
+  border: 1px solid #3b3f4a;
+  color: var(--muted);
+}
+
+/* ---------- Transport ---------- */
+
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.25rem 2rem;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.control > label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.unit,
+output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 3rem;
+}
+
+/* ---------- Grid ---------- */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.grid {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-x: auto;
+  user-select: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem 2.25rem repeat(16, minmax(1.75rem, 1fr));
+  gap: 5px;
+  align-items: stretch;
+  min-width: 42rem;
+}
+
+.voice-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+}
+
+.row.selected .voice-name {
+  border-color: var(--accent);
+}
+
+.row.hit .voice-name {
+  animation: hit 0.25s ease-out;
+}
+
+@keyframes hit {
+  from {
+    background: var(--accent-dim);
+  }
+}
+
+.mute {
+  padding: 0;
+  color: var(--muted);
+}
+
+.row.muted .mute {
+  background: #c94f4f;
+  border-color: #c94f4f;
+  color: #fff;
+}
+
+.row.muted .step {
+  opacity: 0.4;
+}
+
+.step {
+  height: 2.5rem;
+  padding: 0;
+  background: var(--step);
+  border: 1px solid transparent;
+  touch-action: none;
+  transition: background-color 0.05s;
+}
+
+.step.alt {
+  background: var(--step-alt);
+}
+
+.step.on {
+  background: var(--accent);
+}
+
+.step.current {
+  border-color: var(--current);
+}
+
+.step.on.current {
+  background: #ffb08a;
+}
+
+/* ---------- Parameter ---------- */
+
+.params {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.params-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.param-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+.param {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem;
+}
+
+.param label {
+  color: var(--muted);
+}
+
+.param output {
+  text-align: right;
+}
+
+.param input {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+}
